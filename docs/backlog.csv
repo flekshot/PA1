@@ -1,0 +1,12 @@
+Order,Task,Requirements,Owner,Estimate (h),Week,Depends on,Status
+1,"T1 Login, roles, consent","FR-01, NFR-03, NFR-04",Nurbolat Zhumadulla,12,5,PoC,To do
+2,T2 Teacher slot management,FR-02,Abai Erik,12,5,PoC,To do
+3,T3 Slot list with teacher filter,"FR-03, NFR-05",Abai Erik,10,6,T2,To do
+4,T4 Booking and cancelling with login,"FR-04, FR-05, NFR-01",Nurbolat Zhumadulla,10,6,T1,To do
+5,T5 My bookings pages,FR-06,Abai Erik,10,7,"T1, T4",To do
+6,T6 Email reminders,FR-07,Nurbolat Zhumadulla,12,7,T4,To do
+7,T7 CSV export,FR-08,Abai Erik,8,8,T5,To do
+8,T8 Deployment and backup,NFR-06,Nurbolat Zhumadulla,8,8,T4,To do
+9,T9 Load and access tests,"NFR-01, 02, 04",Both,12,9,T8,To do
+10,T10 Usability test,NFR-05,Both,8,9,T5,To do
+11,T11 Final report and demo,All,Both,12,10,"T9, T10",To do

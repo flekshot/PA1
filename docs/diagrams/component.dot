@@ -1,0 +1,5 @@
+digraph { rankdir=LR; graph [fontname="Arial",nodesep=0.35,ranksep=0.5]; node [fontname="Arial",fontsize=13,shape=box,style=filled,fillcolor="#EAF1F8",color="#2F5F8A"]; edge [fontname="Arial",fontsize=11,color="#444444"];
+ ui [label="Web pages\napp/templates",fillcolor=white];
+ subgraph cluster_a { label="Flask application (one process)"; fontsize=13; color="#2F5F8A"; web [label="HTTP layer\napp/web.py"]; dom [label="Booking rules\napp/booking.py",fillcolor="#CFE0F0",penwidth=2]; auth [label="Login and roles\n(Sprint 1)",style="filled,dashed"]; rem [label="Reminder job\n(Sprint 3)",style="filled,dashed"]; }
+ db [shape=cylinder,label="SQLite\napp/schema.sql"]; mail [label="SMTP server",fillcolor="#EEEEEE"];
+ ui -> web [label="JSON / HTTP"]; web -> auth; web -> dom; dom -> db [label="SQL"]; auth -> db; rem -> db; rem -> mail; }

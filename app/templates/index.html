@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Free consultation slots</h1>
+<label>Topic <input id="topic" value="Course project question"></label>
+<p id="message" role="status"></p>
+<ul id="slots"></ul>
+<script>
+const csrfToken = {{ csrf_token()|tojson }};
+const message = document.getElementById("message");
+async function load() {
+  const answer = await fetch("/api/slots");
+  if (answer.status === 401) return location.assign("/login");  // the session has ended
+  const slots = await answer.json();
+  const list = document.getElementById("slots");
+  list.replaceChildren();
+  if (!slots.length) list.textContent = "No free slots.";
+  for (const slot of slots) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    item.append(`${slot.teacher}, ${new Date(slot.starts_at).toLocaleString()}`, button);
+    button.textContent = "Book";
+    button.onclick = async () => {
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "X-CSRF-Token": csrfToken},
+        body: JSON.stringify({slot_id: slot.id, topic: document.getElementById("topic").value})
+      });
+      message.textContent = response.ok ? "Booked." : (await response.json()).error;
+      load();
+    };
+    list.append(item);
+  }
+}
+load();
+</script>
+{% endblock %}

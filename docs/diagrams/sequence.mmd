@@ -1,0 +1,19 @@
+%%{init: {"themeVariables": {"fontSize": "19px"}, "sequence": {"messageFontSize": 19, "actorFontSize": 19, "messageMargin": 26, "diagramMarginY": 5}}}%%
+sequenceDiagram
+    participant A as Student A
+    participant B as Student B
+    participant W as web.py
+    participant K as booking.py
+    participant D as SQLite
+    A->>W: POST /api/bookings (slot 1)
+    B->>W: POST /api/bookings (slot 1)
+    W->>K: book(slot 1, A)
+    K->>D: INSERT active booking
+    D-->>K: OK, index entry created
+    K-->>W: booking id
+    W-->>A: 201 Created
+    W->>K: book(slot 1, B)
+    K->>D: INSERT active booking
+    D-->>K: unique index violation
+    K-->>W: SlotTaken
+    W-->>B: 409 Conflict

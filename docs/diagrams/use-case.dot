@@ -1,0 +1,5 @@
+digraph { rankdir=LR; graph [fontname="Arial",nodesep=0.35,ranksep=0.5]; node [fontname="Arial",fontsize=13,shape=box,style=filled,fillcolor="#EAF1F8",color="#2F5F8A"]; edge [fontname="Arial",fontsize=11,color="#444444"];
+ student [shape=plaintext,style="",label="Student\n(actor)"]; teacher [shape=plaintext,style="",label="Teacher\n(actor)"];
+ subgraph cluster_s { label="Consultation Booking System"; fontsize=13; color="#2F5F8A"; node [shape=ellipse];
+ u1 [label="Log in (FR-01)"]; u3 [label="View free slots (FR-03)"]; u4 [label="Book a slot (FR-04)"]; u5 [label="Cancel booking (FR-05)"]; u6 [label="View own bookings (FR-06)"]; u2 [label="Manage slots (FR-02)"]; u8 [label="Export bookings (FR-08)"]; }
+ edge [arrowhead=none]; student -> {u1 u3 u4 u5 u6}; {u1 u6 u2 u8} -> teacher; }

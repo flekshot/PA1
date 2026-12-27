@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consultation booking</title>
+<style>
+ *{box-sizing:border-box}
+ body{font:16px system-ui;max-width:640px;margin:1rem auto;padding:0 1rem}
+ header{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+ li{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid #ccc}
+ ul{padding:0} button{font:inherit;padding:.5rem 1rem}
+ .form label{display:block;margin:1rem 0}
+ .form input:not([type=checkbox]){display:block;width:100%;font:inherit;padding:.5rem}
+ .error{color:#b00020}
+</style>
+{% if g.user %}
+<header>
+  <span>{{ g.user.name }} ({{ g.user.role }})</span>
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button>Log out</button>
+  </form>
+</header>
+{% endif %}
+<main>
+{% block content %}{% endblock %}
+</main>
+</html>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Student registration</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form class="form" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Name <input name="name" value="{{ name }}" autocomplete="name" required></label>
+  <label>Email <input type="email" name="email" value="{{ email }}" autocomplete="email" required></label>
+  <label>Password (at least 8 characters)
+    <input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+  <label><input type="checkbox" name="consent" required>
+    I agree that my name, email, role and booking data are stored and used to organise consultations.</label>
+  <button>Register</button>
+</form>
+<p>Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+{% endblock %}
