@@ -1,0 +1,36 @@
+# Creates the backlog (T1-T11) as GitHub issues, ready to add to the task board.
+# Run: Actions -> Create backlog tasks -> Run workflow. Safe to run twice.
+name: Create backlog tasks
+on: workflow_dispatch
+permissions:
+  issues: write
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - shell: bash
+        run: |
+          for label in Must Should Could; do gh label create "$label" --force; done
+          existing=$(gh issue list --state all --limit 500 --json title --jq '.[].title')
+          while IFS='|' read -r title priority owner hours week needs done; do
+            if grep -qxF -- "$title" <<< "$existing"; then echo "Exists: $title"; continue; fi
+            body=$(printf 'Owner: %s\nEstimate: %s h\nWeek: %s\nDepends on: %s\n\nDone when: %s' \
+              "$owner" "$hours" "$week" "$needs" "$done")
+            url=$(gh issue create --title "$title" --label "$priority" --body "$body" < /dev/null)
+            echo "Created: $url"
+          done <<'TASKS'
+          T1 Login, roles, consent|Must|Nurbolat Zhumadulla|12|4|PoC|AT-01, AT-11 and AT-12 pass
+          T2 Teacher slot management|Must|Abai Erik|12|5|PoC|a new slot appears in the student list; a booked slot cannot be deleted (AT-02)
+          T3 Slot list with teacher filter|Must|Abai Erik|10|6|T2|students can filter free slots on a 360 px wide screen (AT-03)
+          T4 Booking and cancelling with login|Must|Nurbolat Zhumadulla|10|6|T1|a student books and cancels on the page; a taken slot is refused (AT-04, AT-05)
+          T5 My bookings pages|Must|Abai Erik|10|7|T1, T4|each user sees only their own bookings (AT-06)
+          T6 Email reminders|Should|Nurbolat Zhumadulla|12|7|T4|one email per active booking, none for a cancelled one (AT-07)
+          T7 CSV export|Could|Abai Erik|8|8|T5|the file has one row per booking of that teacher (AT-08)
+          T8 Deployment and backup|Should|Nurbolat Zhumadulla|8|8|T4|the site runs on a server; a backup is restored within 30 minutes (AT-14)
+          T9 Load and access tests|Must|Both|12|9|T8|AT-09, AT-10 and AT-12 results are recorded
+          T10 Usability test|Should|Both|8|9|T5|at least 5 students tested; median time is recorded (AT-13)
+          T11 Final report and demo|Must|Both|12|10|T9, T10|the report is submitted and the demo is rehearsed
+          TASKS
